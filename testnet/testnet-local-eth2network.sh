@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #
-# This script starts the gethnetwork in docker
+# This script starts the eth2network in docker
 #
 
 #
@@ -19,7 +19,7 @@ help_and_exit() {
     echo ""
     echo "  wsport             *Optional* Set web socket start port. Defaults to 9000"
     echo ""
-    echo "  port               *Optional* Set start port. Defaults to 8000"
+    echo "  port               *Optional* Set geth http port. Defaults to 8025"
     echo ""
     echo ""
     echo ""
@@ -30,7 +30,7 @@ set -euo pipefail
 
 # Set default options
 wsport=9000
-port=8000
+port=8025
 
 # Fetch options
 for argument in "$@"
@@ -55,16 +55,14 @@ fi
 # start the geth network
 echo "Starting the gethnetwork.."
 docker network create --driver bridge node_network || true
-docker run --name=gethnetwork -d \
+docker run --name=eth2network -d \
   --network=node_network \
   -p 8025:8025 -p 8026:8026 -p 9000:9000 -p 9001:9001 \
-  --entrypoint /home/obscuro/go-obscuro/integration/gethnetwork/main/main \
-   testnetobscuronet.azurecr.io/obscuronet/gethnetwork:latest \
-  --numNodes=3 \
-  --startPort=${port} \
-  --websocketStartPort=${wsport} \
+  --entrypoint /home/obscuro/go-obscuro/integration/eth2network/main/main \
+   testnetobscuronet.azurecr.io/obscuronet/eth2network:latest \
+  --numNodes=1 \
+  --gethHTTPStartPort=${port} \
+  --gethWSStartPort=${wsport} \
   --prefundedAddrs=${pkaddresses}
 
-echo "Waiting 10s for the network to be up..."
-sleep 10
 echo "Network should be up and running"

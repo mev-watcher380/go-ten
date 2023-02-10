@@ -25,7 +25,7 @@ geth_repo_path="${build_path}/geth_repo"
 geth_repo_bin_path="${geth_repo_path}/build/bin/geth"
 
 # Define defaults
-geth_path="${build_path}/geth_bin"
+geth_path="${build_path}/eth2_bin"
 
 # Fetch options
 for argument in "$@"
