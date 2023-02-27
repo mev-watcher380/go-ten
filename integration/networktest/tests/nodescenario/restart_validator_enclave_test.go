@@ -24,7 +24,7 @@ func TestRestartValidatorEnclave(t *testing.T) {
 
 			// restart enclave on a validator
 			actions.StopValidatorEnclave(1),
-			actions.SleepAction(10*time.Second), // allow time for shutdown
+			actions.SleepAction(5*time.Second), // allow time for shutdown
 			actions.StartValidatorEnclave(1),
 			actions.WaitForValidatorHealthCheck(1, 30*time.Second),
 
