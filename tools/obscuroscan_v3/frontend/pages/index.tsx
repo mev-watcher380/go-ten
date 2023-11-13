@@ -5,7 +5,7 @@ import Dashboard from "@/components/modules/dashboard";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Example dashboard app built using the components.",
+  description: "ObscuroScan Dashboard",
 };
 
 export default function DashboardPage() {
