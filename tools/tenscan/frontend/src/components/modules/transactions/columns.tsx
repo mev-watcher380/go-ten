@@ -54,7 +54,14 @@ export const columns: ColumnDef<Transaction>[] = [
       <DataTableColumnHeader column={column} title="Transaction Hash" />
     ),
     cell: ({ row }) => {
-      return <TruncatedAddress address={row.getValue("TransactionHash")} />;
+      return (
+        <Link
+          href={`/tx/${row.original.TransactionHash}`}
+          className="text-primary"
+        >
+          <TruncatedAddress address={row.getValue("TransactionHash")} />
+        </Link>
+      );
     },
     enableSorting: false,
     enableHiding: false,
@@ -84,16 +91,6 @@ export const columns: ColumnDef<Transaction>[] = [
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id));
-    },
-  },
-  {
-    id: "actions",
-    cell: ({ row }) => {
-      return (
-        <Link href={`/tx/${row.original.TransactionHash}`}>
-          <EyeOpenIcon className="h-5 w-5 text-muted-foreground hover:text-primary transition-colors cursor-pointer" />
-        </Link>
-      );
     },
   },
 ];
